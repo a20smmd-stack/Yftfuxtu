@@ -1,3 +1,4 @@
+
 name: Build Windows App
 on: workflow_dispatch
 jobs:
@@ -8,8 +9,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: unzip -o billiard-suite-v2.6.zip
-        shell: bash
+      - run: Expand-Archive -Path billiard-suite-v2.6.zip -DestinationPath . -Force
       - run: npm install
         working-directory: billiard-suite
       - run: npx electron-builder --win --publish never
