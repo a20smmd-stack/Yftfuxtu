@@ -1,4 +1,3 @@
-
 name: Build Windows App
 on: workflow_dispatch
 jobs:
@@ -10,6 +9,8 @@ jobs:
         with:
           node-version: 20
       - run: Expand-Archive -Path billiard-suite-v2.6.zip -DestinationPath . -Force
+      - run: npm pkg set repository=https://github.com/${{ github.repository }}
+        working-directory: billiard-suite
       - run: npm install
         working-directory: billiard-suite
       - run: npx electron-builder --win --publish never
